@@ -1,0 +1,590 @@
+/* CSS Variables for Theming */
+<style>
+:root {
+    --bg-color: rgb(78, 78, 100);
+    --card-bg: #da6868;
+    --text-color: #333;
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --accent-color: #9b59b6;
+    --progress-food: #e74c3c;
+    --progress-transport: #f1c40f;
+    --progress-books: #2ecc71;
+    --progress-entertainment: #9b59b6;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --gradient-bg: linear-gradient(135deg, #3498db, #8e44ad);
+}
+
+body.dark-mode {
+    --bg-color: #2c3e50;
+    --card-bg: #34495e;
+    --text-color: #ecf0f1;
+    --primary-color: #2980b9;
+    --secondary-color: #ecf0f1;
+    --accent-color: #8e44ad;
+    --progress-food: #c0392b;
+    --progress-transport: #f39c12;
+    --progress-books: #27ae60;
+    --progress-entertainment: #8e44ad;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --gradient-bg: linear-gradient(135deg, #2980b9, #9b59b6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    background: var(--gradient-bg);
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: #fff;
+}
+
+h1 {
+    font-size: 2rem;
+    margin: 0;
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.theme-toggle:hover {
+    color: #ffd700;
+}
+
+/* Form Styling */
+.expense-form {
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    margin-bottom: 40px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.form-group small {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+.expense-form button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.expense-form button:hover {
+    background-color: #2980b9;
+}
+
+/* Budget Overview */
+.budget-overview {
+    margin-bottom: 30px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.category-card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-card i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.category-card h3 {
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+.progress-bar {
+    background-color: #e0e0e0;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.progress.food {
+    background-color: var(--progress-food);
+}
+
+.progress.transport {
+    background-color: var(--progress-transport);
+}
+
+.progress.books {
+    background-color: var(--progress-books);
+}
+
+.progress.entertainment {
+    background-color: var(--progress-entertainment);
+}
+
+.total-budget {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    margin-top: 20px;
+}
+
+.total-budget h3 {
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+/* Budget Breakdown */
+.budget-breakdown {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.budget-breakdown canvas {
+    margin: 0 auto;
+    max-width: 400px;
+}
+
+/* Recent Expenses */
+.recent-expenses {
+    margin-bottom: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+body.dark-mode tr:hover {
+    background-color: #3e5c76;
+}
+
+/* Weekly Stats */
+.weekly-stats {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 15px;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h3 {
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+.weekly-stats canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Monthly Overview */
+.monthly-overview {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.trend-indicator {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.trend-indicator.up {
+    color: #e74c3c;
+}
+
+.trend-indicator i {
+    margin-right: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .category-grid, .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-breakdown canvas {
+        width: 100% !important;
+        height: auto !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-group input,
+    .form-group select,
+    .expense-form button {
+        font-size: 0.9rem;
+    }
+
+    th, td {
+        font-size: 0.85rem;
+        padding: 8px;
+    }
+
+}
+</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-wallet"></i> Student Expense Tracker</h1>
+            <button class="theme-toggle" aria-label="Toggle dark mode">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Expense Input Form -->
+        <section class="expense-form" aria-labelledby="form-heading">
+            <h2 id="form-heading">Add New Expense</h2>
+            <form>
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <input type="text" id="description" placeholder="Enter description (optional)" aria-describedby="description-help">
+                    <small id="description-help">Brief note about the expense.</small>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount ($):</label>
+                    <input type="number" id="amount" placeholder="Enter amount" step="0.01" min="0" required aria-describedby="amount-help">
+                    <small id="amount-help">Enter the expense amount in dollars.</small>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category:</label>
+                    <select id="category" required aria-describedby="category-help">
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="food">Food</option>
+                        <option value="transport">Transport</option>
+                        <option value="books">Books</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <small id="category-help">Choose the expense category.</small>
+                </div>
+                <div class="form-group">
+                    <label for="date">Date:</label>
+                    <input type="date" id="date" required>
+                </div>
+                <button type="submit" aria-label="Add expense to tracker">Add Expense</button>
+            </form>
+        </section>
+
+        <!-- Budget Overview -->
+        <section class="budget-overview" aria-labelledby="budget-heading">
+            <h2 id="budget-heading">Budget Overview</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Food</h3>
+                    <p>Spent: $50 / Budget: $100</p>
+                    <div class="progress-bar">
+                        <div class="progress food" style="width: 50%;" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-bus"></i>
+                    <h3>Transport</h3>
+                    <p>Spent: $30 / Budget: $80</p>
+                    <div class="progress-bar">
+                        <div class="progress transport" style="width: 37.5%;" role="progressbar" aria-valuenow="37.5" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Books</h3>
+                    <p>Spent: $20 / Budget: $50</p>
+                    <div class="progress-bar">
+                        <div class="progress books" style="width: 40%;" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Entertainment</h3>
+                    <p>Spent: $15 / Budget: $40</p>
+                    <div class="progress-bar">
+                        <div class="progress entertainment" style="width: 37.5%;" role="progressbar" aria-valuenow="37.5" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Total Budget Summary -->
+            <div class="total-budget">
+                <h3>Total Budget</h3>
+                <p>Spent: $115 / Total: $270</p>
+                <div class="progress-bar total">
+                    <div class="progress" style="width: 42.6%;" role="progressbar" aria-valuenow="42.6" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Budget Breakdown Chart -->
+        <section class="budget-breakdown" aria-labelledby="pie-heading">
+            <h2 id="pie-heading">Budget Breakdown</h2>
+            <canvas id="budgetPieChart" width="400" height="400"></canvas>
+        </section>
+
+        <!-- Recent Expenses -->
+        <section class="recent-expenses" aria-labelledby="expenses-heading">
+            <h2 id="expenses-heading">Recent Expenses</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2025-08-14</td>
+                        <td>Lunch at cafeteria</td>
+                        <td>Food</td>
+                        <td>$10.00</td>
+                    </tr>
+                    <tr>
+                        <td>2025-08-13</td>
+                        <td>Bus fare</td>
+                        <td>Transport</td>
+                        <td>$5.00</td>
+                    </tr>
+                    <tr>
+                        <td>2025-08-12</td>
+                        <td>Textbook purchase</td>
+                        <td>Books</td>
+                        <td>$20.00</td>
+                    </tr>
+                    <tr>
+                        <td>2025-08-11</td>
+                        <td>Movie ticket</td>
+                        <td>Entertainment</td>
+                        <td>$15.00</td>
+                    </tr>
+                    <tr>
+                        <td>2025-08-10</td>
+                        <td>Coffee</td>
+                        <td>Food</td>
+                        <td>$4.50</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Weekly Stats -->
+        <section class="weekly-stats" aria-labelledby="stats-heading">
+            <h2 id="stats-heading">Weekly Stats</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Spent</h3>
+                    <p>$115</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Top Category</h3>
+                    <p>Food ($50)</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Remaining Budget</h3>
+                    <p>$155</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Average Daily Spend</h3>
+                    <p>$23</p>
+                </div>
+            </div>
+            <!-- Weekly Spending Chart -->
+            <canvas id="weeklyBarChart" width="400" height="200"></canvas>
+        </section>
+
+        <!-- Monthly Overview -->
+        <section class="monthly-overview" aria-labelledby="monthly-heading">
+            <h2 id="monthly-heading">Monthly Overview</h2>
+            <p>Total Spent This Month: $300</p>
+            <p>Projected End-of-Month: $450 (based on current trends)</p>
+            <div class="trend-indicator up"><i class="fas fa-arrow-up"></i> Spending is up 10% from last month</div>
+        </section>
+    </div>
+    <script>
+        // Toggle Dark Mode
+        document.querySelector('.theme-toggle').addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+        });
+
+        // Budget Breakdown Chart
+        const ctxPie = document.getElementById('budgetPieChart').getContext('2d');
+        const budgetPieChart = new Chart(ctxPie, {
+            type: 'pie',
+            data: {
+                labels: ['Food', 'Transport', 'Books', 'Entertainment'],
+                datasets: [{
+                    data: [50, 30, 20, 15],
+                    backgroundColor: [
+                        '#e74c3c',
+                        '#f1c40f',
+                        '#2ecc71',
+                        '#9b59b6'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                }
+            }
+        });
+
+        // Weekly Spending Chart
+        const ctxBar = document.getElementById('weeklyBarChart').getContext('2d');
+        const weeklyBarChart = new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Weekly Spending ($)',
+                    data: [10, 20, 30, 25, 15, 10, 5],
+                    backgroundColor: '#3498db'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+    </body>
+    </html>
